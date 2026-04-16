@@ -1,8 +1,23 @@
-// ─── Routes: /api/contact ────────────────────────────────────────────────────
-const express            = require("express");
-const router             = express.Router();
-const ContactController  = require("../controllers/ContactController");
+// ─── Model: Contact ───────────────────────────────────────────────────────────
+const messageStore = [];
 
-router.post("/", ContactController.submit);
+const Contact = {
+  create({ name, email, message }) {
+    const entry = {
+      id:         messageStore.length + 1,
+      name,
+      email,
+      message,
+      receivedAt: new Date().toISOString(),
+    };
+    messageStore.push(entry);
+    console.log(`[Contact] New message from ${name} <${email}>`);
+    return entry;
+  },
 
-module.exports = router;
+  getAll() {
+    return messageStore;
+  },
+};
+
+module.exports = Contact;

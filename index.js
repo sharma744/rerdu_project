@@ -22,7 +22,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // Serve static frontend files from /public
 // Copy index.html, style.css, script.js and images into the public/ folder
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "project")));
 
 // ── API Routes ────────────────────────────────────────────────────────────────
 app.use("/api/products", productRoutes);
@@ -41,7 +41,7 @@ app.get("/api/health", (req, res) => {
 
 // ── SPA fallback — serve index.html for all non-API routes ───────────────────
 app.get("/{*path}", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  res.sendFile(path.join(__dirname, "project", "index.html"));
 });
 
 // ── Start server ──────────────────────────────────────────────────────────────
